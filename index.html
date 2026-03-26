@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma Internacional de Adopciones</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: "Segoe UI", Arial;
+    margin: 0;
+    background: #eef1f5;
+}
+
+/* HEADER */
+header {
+    background: #1a2a3a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* CONTENEDOR */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+/* BUSCADOR */
+.search-box {
+    position: relative;
+}
+
+#listaPaises {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+.pais-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.pais-item:hover {
+    background: #f0f0f0;
+}
+
+/* BOTÓN */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #0b5ed7;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* CERTIFICADO */
+#certificado {
+    display: none;
+    margin-top: 30px;
+    padding: 30px;
+    border: 2px solid black;
+    text-align: center;
+    font-family: "Times New Roman";
+}
+
+#bandera {
+    width: 120px;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin: 20px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Plataforma Internacional de Adopciones</h1>
+    <p>Registro Global de Integración Cultural</p>
+</header>
+
+<div class="container">
+
+    <h2>Formulario de Solicitud</h2>
+
+    <input id="nombre" placeholder="Nombre completo">
+
+    <div class="search-box">
+        <input id="buscador" placeholder="Buscar país..." onkeyup="filtrar()">
+        <div id="listaPaises"></div>
+    </div>
+
+    <input id="persona" placeholder="Nombre de la persona a adoptar">
+
+    <button onclick="procesar()">Enviar solicitud</button>
+
+    <div id="certificado">
+        <h2>REGISTRO INTERNACIONAL DE ADOPCIÓN</h2>
+
+        <p id="textoCert"></p>
+
+        <img id="bandera">
+
+        <p id="fecha"></p>
+    </div>
+
+</div>
+
+<footer>
+    by Lourdes 😎
+</footer>
+
+<script>
+const paises = [
+ {nombre:"Cuba",codigo:"cu"},
+ {nombre:"Perú",codigo:"pe"},
+ {nombre:"México",codigo:"mx"},
+ {nombre:"España",codigo:"es"},
+ {nombre:"Argentina",codigo:"ar"},
+ {nombre:"Colombia",codigo:"co"},
+ {nombre:"Chile",codigo:"cl"},
+ {nombre:"Brasil",codigo:"br"},
+ {nombre:"Estados Unidos",codigo:"us"},
+ {nombre:"Japón",codigo:"jp"},
+ {nombre:"Italia",codigo:"it"}
+];
+
+let paisSeleccionado=null;
+
+function filtrar(){
+ let texto=document.getElementById("buscador").value.toLowerCase();
+ let lista=document.getElementById("listaPaises");
+
+ lista.innerHTML="";
+ lista.style.display="block";
+
+ paises.filter(p=>p.nombre.toLowerCase().includes(texto))
+ .forEach(p=>{
+   let div=document.createElement("div");
+   div.className="pais-item";
+   div.innerText=p.nombre;
+
+   div.onclick=()=>{
+     document.getElementById("buscador").value=p.nombre;
+     paisSeleccionado=p;
+     lista.style.display="none";
+   };
+
+   lista.appendChild(div);
+ });
+}
+
+function procesar(){
+ let nombre=document.getElementById("nombre").value;
+ let persona=document.getElementById("persona").value;
+
+ if(!nombre||!persona||!paisSeleccionado){
+   alert("Complete todos los campos");
+   return;
+ }
+
+ document.getElementById("textoCert").innerText=
+ nombre+" ha adoptado a "+persona+" de "+paisSeleccionado.nombre;
+
+ document.getElementById("bandera").src=
+ "https://flagcdn.com/w320/"+paisSeleccionado.codigo+".png";
+
+ document.getElementById("fecha").innerText=
+ new Date().toLocaleDateString();
+
+ document.getElementById("certificado").style.display="block";
+}
+</script>
+
+</body>
+</html>
